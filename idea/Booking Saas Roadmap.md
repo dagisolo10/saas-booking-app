@@ -50,7 +50,7 @@
 - Service CRUD (name, duration, price)
 - Business hours & availability
 - Public booking page per business
-- Booking CRUD + statuses (PENDING → CONFIRMED → COMPLETED / CANCELLED)
+- Booking CRUD + statuses (Pending → Confirmed → COMPLETED / Cancelled)
 - Email confirmations (Resend / Nodemailer)
 - Basic admin dashboard for management
 
@@ -159,7 +159,7 @@ model Service {
 model Booking {
     id        String        @id @default(uuid())
     date      DateTime
-    status    BookingStatus @default(PENDING)
+    status    BookingStatus @default(Pending)
     createdAt DateTime      @default(now())
     userId    String?
     user      User?         @relation(fields: [userId], references: [id])
@@ -174,9 +174,9 @@ enum Role {
 }
 
 enum BookingStatus {
-    PENDING
-    CONFIRMED
-    CANCELLED
+    Pending
+    Confirmed
+    Cancelled
     COMPLETED
 }
 ```
@@ -188,7 +188,7 @@ enum BookingStatus {
 - **Availability Check:** Verify business hours and existing bookings to prevent overlaps.
 - **Atomic Transactions:** Use Prisma transactions when creating bookings.
 - **Timezone Handling:** Store UTC in DB; convert on frontend.
-- **Status Flow:** PENDING → CONFIRMED → COMPLETED / CANCELLED.
+- **Status Flow:** Pending → Confirmed → COMPLETED / Cancelled.
 
 ---
 

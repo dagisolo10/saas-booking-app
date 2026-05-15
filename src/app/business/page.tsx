@@ -1,12 +1,11 @@
-import { LayoutDashboard, Users, BarChart3, ShieldCheck, Zap, Globe, Plus } from "lucide-react";
+import { BarChart3, Globe, LayoutDashboard, Plus, ShieldCheck, Users, Zap } from "lucide-react";
 import Link from "next/link";
 
 export default function BusinessLanding() {
     return (
-        <main className="bg-background text-foreground mx-auto min-h-screen pt-4">
-            {/* --- HERO SECTION --- */}
+        <main className="mx-auto min-h-screen pt-4">
             <section className="mx-auto max-w-5xl text-center">
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/80 px-4 py-2 text-xs text-zinc-600 shadow-sm backdrop-blur sm:text-sm">
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-200 px-4 py-2 text-xs text-zinc-600 shadow-sm backdrop-blur sm:text-sm">
                     <Zap className="size-4 fill-blue-500 text-blue-500" />
                     <span>Empowering 500+ local businesses this month</span>
                 </div>
@@ -24,7 +23,6 @@ export default function BusinessLanding() {
                 </div>
             </section>
 
-            {/* --- CORE FEATURES / HOW IT HELPS --- */}
             <section className="mx-auto max-w-6xl px-4 py-16 text-center">
                 <h2 className="mb-4 text-3xl font-bold tracking-tight">Everything you need to scale</h2>
                 <p className="text-muted-foreground mx-auto mb-12 max-w-2xl">Powerful tools designed specifically for service-based professionals.</p>
@@ -36,7 +34,6 @@ export default function BusinessLanding() {
                 </div>
             </section>
 
-            {/* --- VALUE PROPOSITION --- */}
             <section className="py-20">
                 <div className="container mx-auto max-w-6xl px-4">
                     <div className="grid items-center gap-12 md:grid-cols-2">
@@ -58,14 +55,12 @@ export default function BusinessLanding() {
                             </ul>
                         </div>
                         <div className="relative aspect-video overflow-hidden rounded-2xl border-8 border-zinc-800 bg-zinc-900 shadow-2xl">
-                            {/* Mockup of the dashboard you'll build */}
                             <div className="absolute inset-0 flex items-center justify-center text-sm text-zinc-500 italic"></div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* --- PRICING CTA --- */}
             <section className="bg-primary text-primary-foreground py-16">
                 <div className="container mx-auto max-w-4xl px-4 text-center">
                     <h2 className="mb-6 text-4xl font-bold">Ready to take the next step?</h2>

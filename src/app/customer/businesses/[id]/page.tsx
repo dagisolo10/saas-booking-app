@@ -1,14 +1,13 @@
-import Image from "next/image";
-import { notFound } from "next/navigation";
+import BusinessHeader from "@/components/business/business-header";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { MapPin, Phone, Clock, Layers, Info, Globe } from "lucide-react";
-import RatingStars from "@/components/rating-stars";
-import Link from "next/link";
 import getTimezoneOffset from "@/lib/helpers/timezone-converter";
-import { getBusinessById } from "../../_actions/get-business";
-import FeaturedServiceList from "../../_components/featured-services-list";
 import { Service } from "@/lib/types";
+import { Clock, Globe, Info, Layers } from "lucide-react";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import FeaturedServiceList from "../../../../components/customer/featured-services-list";
+import { getBusinessById } from "../../../../server/customer/get-business";
 
 type TimeRange = { open: string; close: string };
 type WeeklySchedule = Record<string, TimeRange | null>;
@@ -37,32 +36,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
 
     return (
         <main className="min-h-screen p-6">
-            {/* HERO SECTION */}
-            <div className="relative min-h-[40vh] w-full overflow-hidden rounded-3xl bg-zinc-900">
-                {business.bannerImages[0] && <Image src={business.bannerImages[0]} alt={business.name} fill className="object-cover object-center brightness-50" priority />}
-                <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent" />
-
-                <div className="absolute inset-0 flex items-center justify-center p-6 text-zinc-50 md:p-16">
-                    <div className="container mx-auto">
-                        <Badge className="mb-2 border-none bg-white/20 backdrop-blur-md hover:bg-white/30">Official Storefront</Badge>
-                        <h1 className="text-3xl font-bold sm:text-4xl md:text-6xl">{business.name}</h1>
-
-                        <div className="mt-4 flex flex-col flex-wrap gap-2 sm:flex-row sm:items-center sm:gap-6">
-                            <div className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 backdrop-blur-md sm:px-4">
-                                <span className="text-base font-bold text-yellow-400 sm:text-lg">{business.rating?.toFixed(1)}</span>
-                                <RatingStars rating={business.rating ?? 0} />
-                                <span className="hidden text-sm opacity-70 sm:inline">({business.reviewCount} Reviews)</span>
-                            </div>
-                            <span className="flex items-center gap-2 text-sm font-medium sm:text-base">
-                                <MapPin size={18} /> {business.location}
-                            </span>
-                            <Link className="flex items-center gap-2 text-sm font-medium sm:text-base" href={`tel:${business.phone}`}>
-                                <Phone size={18} /> {business.phone}
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <BusinessHeader business={business} />
 
             <div className="container px-0 sm:px-4">
                 {hasSecondaryImages && (
@@ -94,7 +68,6 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
                             )}
                         </div>
 
-                        {/* RIGHT: Sidebar Info */}
                         <aside className="top-20 order-1 sm:sticky lg:order-2">
                             <div className="space-y-6">
                                 <BusinessHours timezone={business.timeZone ?? ""} hours={business.hours as WeeklySchedule} />
@@ -135,7 +108,7 @@ function BusinessHours({ hours, timezone }: { hours: WeeklySchedule; timezone: s
                     ) : (
                         <div className="flex items-center gap-1.5 rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-400">
                             <span className="size-1.5 rounded-full bg-red-600" />
-                            CLOSED
+                            Closed
                         </div>
                     )}
                 </div>

@@ -1,5 +1,5 @@
-import SignInForm from "@/components/signin-form";
+import { SignIn } from "@stackframe/stack";
 
 export default function SignInPage() {
-    return <SignInForm />;
+    return <SignIn fullPage />;
 }

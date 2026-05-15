@@ -32,8 +32,7 @@ async function main() {
         { name: "Ultimate Foot Spa", duration: 40, price: 55.0, businessId: bizId2, category: "Wellness", thumbnail: "https://images.unsplash.com/photo-1519415510271-433ad6102628" },
     ];
 
-    await prisma.service.createMany({data: services,skipDuplicates: true,
-    });
+    await prisma.service.createMany({ data: services, skipDuplicates: true });
     console.log("✅ Successfully seeded 20 services.");
 }
 
@@ -42,6 +41,4 @@ main()
         console.error(e);
         process.exit(1);
     })
-    .finally(async () => 
-        await prisma.$disconnect()
-    );
+    .finally(async () => await prisma.$disconnect());

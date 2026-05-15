@@ -1,5 +1,5 @@
-export default function BussinessCartpage() {
-    return <div>BussinessCart</div>;
+export default function BusinessCartpage() {
+    return <div>BusinessCart</div>;
 }
 // import { getMyBusinessById } from "@/app/business/_actions/get-my-business";
 // import ServiceCategoryList from "@/app/business/_components/my-service-list";

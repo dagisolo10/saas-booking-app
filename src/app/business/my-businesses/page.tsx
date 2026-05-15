@@ -1,9 +1,9 @@
-import { getMyBusinesses, getMyTopBusinesses } from "../_actions/get-my-business";
+import { getMyBusinesses, getMyTopBusinesses } from "../../../server/business/get-my-business";
 
-import Link from "next/link";
-import { Plus, Store } from "lucide-react";
+import BusinessSearch from "@/components/business/business-search";
 import { Button } from "@/components/ui/button";
-import BusinessSearch from "@/components/business-search";
+import { Plus, Store } from "lucide-react";
+import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
@@ -27,11 +27,10 @@ export default async function MyBusinesses() {
 
     return (
         <main className="mx-auto min-h-screen p-8 px-4 sm:px-12">
-            {/* Header Section */}
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
                     <h1 className="text-4xl font-black tracking-tight">My Businesses</h1>
-                    <p className="text-muted-foreground mt-2 text-lg">Manage your storefronts, view ratings, and update service listings.</p>
+                    <p className="text-muted-foreground mt-2 text-sm">Manage your storefronts, view ratings, and update service listings.</p>
                 </div>
                 <Button asChild className="rounded-full py-2 shadow-lg">
                     <Link href="/business/new">
@@ -40,6 +39,7 @@ export default async function MyBusinesses() {
                     </Link>
                 </Button>
             </div>
+
             {businesses.length === 0 ? (
                 <div className="flex h-96 flex-col items-center justify-center rounded-3xl border-2 border-dashed">
                     <Store className="text-muted-foreground mb-4 size-12" />
@@ -47,7 +47,7 @@ export default async function MyBusinesses() {
                     <p className="text-muted-foreground">Get started by registering your first business.</p>
                 </div>
             ) : (
-                <div className="mt-6">
+                <div className="">
                     <BusinessSearch allBusinesses={businesses} topBusinesses={topBusinesses} linkPath="/business/my-businesses" placeholder="Search your businesses by name or city..." />
                 </div>
             )}

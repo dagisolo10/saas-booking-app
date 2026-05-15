@@ -1,7 +1,7 @@
-import { getBusinessById } from "@/app/customer/_actions/get-business";
-import ServiceListWithSelected from "@/app/customer/_components/services-list";
-import { notFound } from "next/navigation";
+import ServiceListWithSelected from "@/components/customer/services-list";
 import { Service } from "@/lib/types";
+import { getBusinessById } from "@/server/customer/get-business";
+import { notFound } from "next/navigation";
 
 export default async function BusinessServiceCart({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;

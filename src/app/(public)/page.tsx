@@ -1,13 +1,19 @@
-"use client";
-import { useAuth } from "@/components/auth-context";
+import { stackServerApp } from "@/stack/server";
 
-export default function Page() {
-    const { user } = useAuth();
+export default async function Page() {
+    const user = await stackServerApp.getUser();
+
+    if (!user)
+        return (
+            <div className="flex h-screen items-center justify-center">
+                <h1>Not logged in</h1>
+            </div>
+        );
 
     return (
-        <div>
+        <div className="flex h-screen items-center justify-center">
             <h1>Get started</h1>
-            <h2>{user?.email ?? "nothing"}</h2>
+            <h2>{user.primaryEmail}</h2>
         </div>
     );
 }

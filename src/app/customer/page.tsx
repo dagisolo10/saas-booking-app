@@ -1,5 +1,5 @@
 "use client";
-import { Scissors, Sparkles, Flower2, Dumbbell, Heart, Calendar, Search } from "lucide-react";
+import { Calendar, Dumbbell, Flower2, Heart, Scissors, Search, Sparkles } from "lucide-react";
 import Link from "next/link";
 
 export default function Customer() {

@@ -3,13 +3,13 @@
     "version": "0.1.0",
     "private": true,
     "scripts": {
-        "dev": "next dev -p 5003",
+        "dev": "next dev -p 3001",
         "build": "next build",
-        "start": "next start -p 5003",
+        "start": "next start -p 3001",
         "lint": "eslint"
     },
     "prisma": {
-        "seed": "ts-node prisma/seed.ts"
+        "seed": "bun run src/prisma/seed.ts"
     },
     "dependencies": {
         "@base-ui/react": "^1.4.1",

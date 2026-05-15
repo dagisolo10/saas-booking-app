@@ -1,9 +1,13 @@
-import type { Metadata } from "next";
-import { Manrope, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { AuthProvider } from "@/components/auth-context";
+
 import Navbar from "@/components/navbar";
 import { Toaster } from "@/components/ui/sonner";
+import { cn } from "@/lib/utils";
+import { stackClientApp } from "@/stack/client";
+import { StackProvider, StackTheme } from "@stackframe/stack";
+import type { Metadata } from "next";
+import { ThemeProvider } from "next-themes";
+import { Manrope, Playfair_Display } from "next/font/google";
 
 const manrope = Manrope({
     subsets: ["latin"],
@@ -23,12 +27,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html lang="en">
-            <body className={`${manrope.variable} ${playfair.variable} antialiased`}>
-                <AuthProvider>
-                    <Navbar />
-                    <main>{children}</main>
-                    <Toaster toastOptions={{ classNames: { description: "!text-current !opacity-100" } }} position="top-center" />
-                </AuthProvider>
+            <body className={cn(manrope.variable, playfair.variable, "antialiased")}>
+                <StackProvider app={stackClientApp}>
+                    <StackTheme>
+                        <ThemeProvider attribute="class" enableSystem>
+                            <Navbar />
+                            <main>{children}</main>
+                            <Toaster toastOptions={{ classNames: { description: "!text-current !opacity-100" } }} position="top-center" />
+                        </ThemeProvider>
+                    </StackTheme>
+                </StackProvider>
             </body>
         </html>
     );

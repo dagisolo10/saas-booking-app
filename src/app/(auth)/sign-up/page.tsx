@@ -1,5 +1,5 @@
-import SignupForm from "@/components/signup-form";
+import { SignUp } from "@stackframe/stack";
 
 export default function SignUpPage() {
-    return <SignupForm />;
+    return <SignUp fullPage />;
 }

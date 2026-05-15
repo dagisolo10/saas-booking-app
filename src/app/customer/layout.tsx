@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { CustomerContextProvider } from "./_components/customer-context";
+import { CustomerContextProvider } from "../../context/customer-context";
 
 export const metadata: Metadata = {
     title: "Appointment Booking Saas App",

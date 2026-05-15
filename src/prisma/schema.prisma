@@ -27,7 +27,7 @@ model Business {
     bannerImages String[]
     rating       Float?         @default(0)
     reviewCount  Int?           @default(0)
-    status       BusinessStatus @default(ACTIVE)
+    status       BusinessStatus @default(Active)
     ownerId      String
     owner        User           @relation("UserBusinesses", fields: [ownerId], references: [id])
     services     Service[]
@@ -73,7 +73,7 @@ model Booking {
     phone     String
     date      DateTime
     userId    String?
-    status    BookingStatus @default(PENDING)
+    status    BookingStatus @default(Pending)
     user      User?         @relation(fields: [userId], references: [id])
     serviceId String
     service   Service       @relation(fields: [serviceId], references: [id])
@@ -83,20 +83,20 @@ model Booking {
 }
 
 enum Role {
-    CUSTOMER
-    BUSINESS
-    ADMIN
+    Customer
+    Business
+    Admin
 }
 
 enum BookingStatus {
-    CONFIRMED
-    PENDING
-    CANCELLED
-    COMPLETED
+    Confirmed
+    Pending
+    Cancelled
+    Completed
 }
 
 enum BusinessStatus {
-    ACTIVE
-    PAUSED
-    CLOSED
+    Active
+    Paused
+    Closed
 }

@@ -1,5 +1,5 @@
-import { getMyBusinessById } from "@/app/business/_actions/get-my-business";
-import UpdateBusinessForm from "@/app/business/_components/business-settings";
+import UpdateBusinessForm from "@/components/business/business-settings";
+import { getMyBusinessById } from "@/server/business/get-my-business";
 import { notFound } from "next/navigation";
 
 export default async function SettingsPage({ params }: { params: Promise<{ id: string }> }) {

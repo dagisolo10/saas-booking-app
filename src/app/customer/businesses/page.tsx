@@ -1,6 +1,6 @@
-import { getAllBusinesses, getTopBusinesses } from "../_actions/get-business";
-import { Store, Sparkles } from "lucide-react";
-import BusinessSearch from "@/components/business-search";
+import BusinessSearch from "@/components/business/business-search";
+import { Sparkles, Store } from "lucide-react";
+import { getAllBusinesses, getTopBusinesses } from "../../../server/customer/get-business";
 
 export default async function CustomerBusinessesPage() {
     const businesses = await getAllBusinesses();
@@ -30,14 +30,14 @@ export default async function CustomerBusinessesPage() {
 
     return (
         <main className="mx-auto min-h-screen p-8 px-4 sm:px-12">
-            <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div className="max-w-2xl">
                     <div className="text-primary mb-2 flex items-center gap-2 text-sm font-bold tracking-widest uppercase">
                         <Sparkles size={16} className="fill-primary" />
                         <span>Discover Local Favorites</span>
                     </div>
-                    <h1 className="text-4xl font-black tracking-tight md:text-5xl">Explore Businesses</h1>
-                    <p className="text-muted-foreground mt-3 text-lg leading-relaxed">Find the best-rated services in your area. From top-tier salons to professional consultants, discover your next destination.</p>
+                    <h1 className="text-4xl font-black tracking-tight">Explore Businesses</h1>
+                    <p className="text-muted-foreground mt-3 text-sm leading-relaxed">Find the best-rated services in your area. From top-tier salons to professional consultants, discover your next destination.</p>
                 </div>
             </div>
 

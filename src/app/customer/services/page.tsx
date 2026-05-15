@@ -1,7 +1,7 @@
-import CustomerServiceSearchGrid from "../_components/customer-service-search-grid";
-import { Sparkles, Scissors, AlertCircle } from "lucide-react";
-import { getAllServices } from "../_actions/get-services";
 import { Service } from "@/lib/types";
+import { AlertCircle, Scissors, Sparkles } from "lucide-react";
+import CustomerServiceSearchGrid from "../../../components/customer/customer-service-search-grid";
+import { getAllServices } from "../../../server/customer/get-services";
 
 export default async function CustomerServices() {
     const services = await getAllServices();

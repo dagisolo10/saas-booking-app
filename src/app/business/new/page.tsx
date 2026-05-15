@@ -1,6 +1,6 @@
-import { Store, CheckCircle2, ArrowLeft, Rocket } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Rocket, Store } from "lucide-react";
 import Link from "next/link";
-import NewBusinessForm from "../_components/new-business-form";
+import NewBusinessForm from "@/components/business/new-business-form";
 
 export default function CreateBusiness() {
     return (

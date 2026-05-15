@@ -2,7 +2,7 @@
 CREATE TYPE "Role" AS ENUM ('CUSTOMER', 'BUSINESS', 'ADMIN');
 
 -- CreateEnum
-CREATE TYPE "BookingStatus" AS ENUM ('CONFIRMED', 'PENDING', 'CANCELLED', 'COMPLETED');
+CREATE TYPE "BookingStatus" AS ENUM ('Confirmed', 'Pending', 'Cancelled', 'COMPLETED');
 
 -- CreateTable
 CREATE TABLE "User" (
@@ -65,7 +65,7 @@ CREATE TABLE "Booking" (
     "id" TEXT NOT NULL,
     "date" TIMESTAMP(3) NOT NULL,
     "userId" TEXT,
-    "status" "BookingStatus" NOT NULL DEFAULT 'PENDING',
+    "status" "BookingStatus" NOT NULL DEFAULT 'Pending',
     "serviceId" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
