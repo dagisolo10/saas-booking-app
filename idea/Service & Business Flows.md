@@ -1,4 +1,4 @@
-# Booking Platform Structure — Service & Business Flows
+<!-- # Booking Platform Structure — Service & Business Flows
 
 This document outlines the structure and UX flow of a booking platform supporting both **business-first** and **service-first** user journeys.  
 It describes how data, navigation, and booking logic should integrate around the existing Prisma models.
@@ -29,9 +29,9 @@ Browse all services → Choose a service → Pick a business → Book slot
 
 - Entry: `/services`
 - Each card displays:
-    - Service name, duration, price
-    - The business offering it
-    - “Book Now” button
+  - Service name, duration, price
+  - The business offering it
+  - “Book Now” button
 - Clicking “Book Now” redirects to a booking page for that specific service & business.
 
 Example Prisma query:
@@ -154,4 +154,4 @@ Design the **Business Details Page**:
 
 - Left: business info and service list
 - Right: dynamic booking cart
-- Use the same `createBooking` logic behind the scenes
+- Use the same `createBooking` logic behind the scenes -->
